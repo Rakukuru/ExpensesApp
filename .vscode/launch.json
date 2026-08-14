@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug ExpensesApp",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\ExpensesApp.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": true,
+      "preLaunchTask": "Build ExpensesApp"
+    }
+  ]
+}
