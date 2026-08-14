@@ -1,0 +1,32 @@
+# Build output
+*.exe
+*.obj
+*.o
+*.ilk
+*.pdb
+*.pch
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.tlog
+*.log
+
+# Debug artifacts
+*.dSYM/
+.vs/
+Debug/
+Release/
+
+# IDE and local settings
+.DS_Store
+Thumbs.db
+
+# CMake / generated folders (if added later)
+build/
+out/
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
