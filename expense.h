@@ -13,16 +13,20 @@ namespace ExpensesApp {
 enum class ExpenseType {
     Subscription,
     Entertainment,
+    Gadgets,
+    Clothes,
     Food,
-    Travel
+    Travel,
+    Other
 };
 
 class Expense {
 public:
-    //Why this???
+    //This initializer accepts a brace enclosed list. Ex:  Expense expense(1500, "Cinema popcorn", {ExpenseType::Food, ExpenseType::Entertainment});
     Expense(std::int64_t amountCents, std::string description, std::initializer_list<ExpenseType> types = {}, std::time_t timestamp = std::time(nullptr));
+    //This initializer accept an existing ExpenseType set
     Expense(std::int64_t amountCents, std::string description, const std::set<ExpenseType>& types, std::time_t timestamp = std::time(nullptr));
-
+    
     //[[nodiscard("Custom message")]]: Warns the compiler when the user tries to simply call the function
     //and not store the value
     //noexcept: indicates this functions will not throw exceptions
@@ -52,6 +56,8 @@ public:
     [[nodiscard]] static std::set<ExpenseType> typesFromString(const std::string& text);
 
 private:
+    //For amountCents, int64_t forces the value to be 64 bits. Long may be 32 bits in 32bit systems...
+    //You can also use long long
     std::int64_t amountCents_;
     std::string description_;
     std::set<ExpenseType> types_;

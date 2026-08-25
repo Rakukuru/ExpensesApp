@@ -33,18 +33,34 @@ AMOUNT(eur)    TYPES                         DATETIME                 DESCRIPTIO
 
 * Visual Studio 2022 Community
 ** Desktop development with C++
+* Visual Studio Code
+** Prettier
+** CMake Tools
 * Windows
 
 ### Installing
 
-* Compile the code using cl.exe
-
+* Compile the code using MSCV's cl.exe (x86). .vscode/tasks.json already will ask to try and find cl.exe on your path. 
+* launch.json  defines a DEBUG configuration for Visual Studio Code
 
 ### Executing program
 
 * How to run the program
 ```
 cl.exe ExpensesApp.exe
+```
+
+### Testing
+
+* To run the tests, you will need CMAKE since we use GoogleTest. Make sure you have cmake installed somewhere in your pc.
+* For Visual Studio Code, install the ms-vscode.cmake-tools extension and configure it with your compiler (cl.exe x86).
+* List of commands for building the tests with CMake:
+```
+> cmake -S . -B build --> Configure cmake using CMakeLists.txt. -S: source dir , -B: build dir
+
+> cmake --build build --> Compiles the code from the --build "build" folder
+
+> ctest --test-dir build --> Execute the testing
 ```
 
 ## Help
@@ -58,7 +74,8 @@ Feel free to send me a DM through telegram at: https://t.me/DancingDogRaku
 ## Authors
 
 Raúl Sanchez Monera
-[@Rakukuru](https://www.linkedin.com/in/raul-sanchez-monera/)
+[@Rakukuru](https://github.com/Rakukuru)
+[LinkedIn](https://www.linkedin.com/in/raul-sanchez-monera/)
 
 ## Version History
 

@@ -89,10 +89,16 @@ std::string Expense::toString(ExpenseType type) {
         return "Subscription";
     case ExpenseType::Entertainment:
         return "Entertainment";
+    case ExpenseType::Gadgets:
+        return "Gadgets";
+    case ExpenseType::Clothes:
+        return "Clothes";
     case ExpenseType::Food:
         return "Food";
     case ExpenseType::Travel:
         return "Travel";
+    case ExpenseType::Other:
+        return "Other";
     default:
         throw std::invalid_argument("Unknown expense type.");
     }
@@ -105,13 +111,22 @@ ExpenseType Expense::fromString(const std::string& text) {
     if (HelperFunctions::CaseInsensitiveEquals(text, "Entertainment")) {
         return ExpenseType::Entertainment;
     }
+    if (HelperFunctions::CaseInsensitiveEquals(text, "Gadgets")) {
+        return ExpenseType::Gadgets;
+    }
+    if (HelperFunctions::CaseInsensitiveEquals(text, "Clothes")) {
+        return ExpenseType::Clothes;
+    }
     if (HelperFunctions::CaseInsensitiveEquals(text,"Food")) {
         return ExpenseType::Food;
     }
     if (HelperFunctions::CaseInsensitiveEquals(text,"Travel")) {
         return ExpenseType::Travel;
     }
-
+    if (HelperFunctions::CaseInsensitiveEquals(text,"Other")) {
+        return ExpenseType::Other;
+    }
+    
     throw std::invalid_argument("Unknown expense type string: " + text);
 }
 

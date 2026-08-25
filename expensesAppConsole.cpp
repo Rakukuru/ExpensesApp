@@ -16,6 +16,7 @@ class ExpensesAppConsole{
     enum class Command {
         Add,
         Read,
+        Total,
         Types,
         Help,
         Unknown
@@ -55,7 +56,10 @@ class ExpensesAppConsole{
         if (normalized == "read" || normalized == "r") {
             return Command::Read;
         }
-        if (normalized == "types" || normalized == "t") {
+        if (normalized == "total" || normalized == "t") {
+            return Command::Total;
+        }
+        if (normalized == "types" || normalized == "type") {
             return Command::Types;
         }
         if (normalized == "help" || normalized == "h") {
@@ -69,14 +73,19 @@ class ExpensesAppConsole{
         std::cout << "Currently supported types: " << std::endl;
         std::cout << "Subscription" << std::endl;
         std::cout << "Entertainment" << std::endl;
+        std::cout << "Gadgets" << std::endl;
+        std::cout << "Clothes" << std::endl;
         std::cout << "Food" << std::endl;
         std::cout << "Travel"  << std::endl;
+        std::cout << "Other"  << std::endl;
     }
 
     void showHelp() {
+        std::cout << "() --> Optional | [] -> Required\n";
         std::cout << "Commands:\n";
         std::cout << "  add [expense cost] [comma separated expense types] [description] - add a new expense\n";
         std::cout << "  read (month) (year) - read expenses. Month and year defaulted to today if not informed\n";
+        std::cout << "  total (month) (year) (comma separated expense types) - total sum of expenses. Month and year defaulted to today if not informed. Expense types can be informed to filter\n";
         std::cout << "  types - show list of expense types\n";
         std::cout << "  help  - show this help\n";
         std::cout << "  q/quit/exit - leave the app\n";
@@ -108,7 +117,60 @@ class ExpensesAppConsole{
         std::cout << "Expense added succesfully!\n";
     }
 
-    void readExpenses(std::string input) {
+    void totalExpenses(std::string input) {
+        std::vector<std::string> si = HelperFunctions::Split(input, " ");
+        int month = 0;
+        int year = 0;
+        std::set<ExpenseType> types;
+        if(si.size() >= 2)//month informed
+            month = std::stoi(si[1]);
+        if(si.size() >= 3)//year informed
+            year = std::stoi(si[2]);
+        if(si.size() >= 4)//types informed
+            types = Expense::typesFromString(si[3]);
+        try{
+            std::vector<Expense> expenses = manager_->readExpenses(month, year);
+            if (!types.empty()) {
+                expenses.erase(std::remove_if(expenses.begin(), expenses.end(),
+                        [&types](const Expense& expense) {
+                            return !std::any_of(types.begin(), types.end(),
+                                [&expense](ExpenseType type) {
+                                    return expense.hasType(type);
+                                });
+                        }),
+                    expenses.end());
+            }
+            if(expenses.size()>0){
+                double totalSum = 0;
+                std::cout  << "Reading expenses from " << std::to_string(month) << "/" << std::to_string(year) << ":\n"
+                << std::left << std::setw(15) << "AMOUNT(eur)"
+                << std::setw(30) << "TYPES"
+                << std::setw(25) << "DATETIME"
+                << "DESCRIPTION\n";
+                std::cout << std::string(120, '-') << '\n';
+                for(Expense exp : expenses){
+                    std::cout << std::setw(15) << exp.amountStr()
+                    << std::setw(30) << exp.typesStringList()
+                    << std::setw(25) << exp.date() 
+                    << exp.description() << "\n"; 
+                    totalSum += exp.amountCents();
+                }
+                if(totalSum > 0){
+                    totalSum = totalSum / 100;
+                    std::cout << "\n" << "Total expenses: " << std::to_string(totalSum) << std::endl;
+                }
+            } else {
+                std::cout << "No expenses found for: " << std::to_string(month) << "/" << std::to_string(year) << ":\n";
+                return;
+            }
+        } catch (std::exception ex){
+            std::cout << ex.what() << std::endl;
+            return;
+        }
+        return;
+    }
+
+        void readExpenses(std::string input) {
         std::vector<std::string> si = HelperFunctions::Split(input, " ");
         int month = 0;
         int year = 0;
@@ -161,6 +223,9 @@ class ExpensesAppConsole{
                 break;
             case Command::Read:
                 readExpenses(input);
+                break;
+            case Command::Total:
+                totalExpenses(input);
                 break;
             case Command::Types:
                 showTypes();

@@ -20,8 +20,8 @@ public:
     //Thus it has to be accessed like ExpensesManager::FILE_NAME_CLASS, instead of expensesManagerInstace.FILE_NAME_CLASS
     static const std::string FILE_NAME_CLASS;
     const std::string getFileName(const ExpensesApp::Expense& expense) const; 
-    //First const: return type. the returned string is const and callers cant modify it. not really useful for a temporary return value...
-    //Second const: parameter. (+ Expense&). Avoid copying the whole Expense object. Promises not to modify it
+    //First const: return type. the returned string is const and callers cant modify it. not really useful for a temporary return value... but doing it here on pourpose :)
+    //Second const: parameter. (+ Expense&). Avoid copying the whole Expense object. Promises not to modify it.
     //Third const: const on member function. Method allowed to be called in const ExpensesManager and promises no changes in *this
     const std::string getFilePath(const ExpensesApp::Expense& expense) const; 
     const std::string getFilePath(const int& month, const int& year) const; 

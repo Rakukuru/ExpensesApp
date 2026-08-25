@@ -16,9 +16,9 @@ int main() {
 
     for (const auto& type : lunch.types()) {
         std::cout << "Type: " << ExpensesApp::Expense::toString(type) << '\n';
-    }
+    }*/
 
-    std::cout << "Welcome to the ExpensesApp!" << std::endl; */
+    std::cout << "Welcome to the ExpensesApp!" << std::endl; 
     ExpensesApp::ExpensesAppConsole console;
     console.showHelp();
     console.runConsoleLoop();
