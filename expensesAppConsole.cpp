@@ -15,6 +15,7 @@ class ExpensesAppConsole{
     public:
     enum class Command {
         Add,
+        AddOld,
         Read,
         Total,
         Types,
@@ -53,6 +54,9 @@ class ExpensesAppConsole{
         if (normalized == "add" || normalized == "a") {
             return Command::Add;
         }
+        if (normalized == "addold" || normalized == "ao") {
+            return Command::AddOld;
+        }
         if (normalized == "read" || normalized == "r") {
             return Command::Read;
         }
@@ -71,19 +75,21 @@ class ExpensesAppConsole{
 
     void showTypes(){
         std::cout << "Currently supported types: " << std::endl;
-        std::cout << "Subscription" << std::endl;
-        std::cout << "Entertainment" << std::endl;
-        std::cout << "Gadgets" << std::endl;
-        std::cout << "Clothes" << std::endl;
-        std::cout << "Food" << std::endl;
-        std::cout << "Travel"  << std::endl;
-        std::cout << "Other"  << std::endl;
+        std::cout << "Subscription \\ s" << std::endl;
+        std::cout << "Entertainment \\ e" << std::endl;
+        std::cout << "Gadgets \\ g" << std::endl;
+        std::cout << "Clothes \\ c" << std::endl;
+        std::cout << "Food \\ f" << std::endl;
+        std::cout << "Restaurants \\ r" << std::endl;
+        std::cout << "Travel \\ t"  << std::endl;
+        std::cout << "Other \\ o"  << std::endl;
     }
 
     void showHelp() {
         std::cout << "() --> Optional | [] -> Required\n";
         std::cout << "Commands:\n";
         std::cout << "  add [expense cost] [comma separated expense types] [description] - add a new expense\n";
+        std::cout << "  addold [month] (year) [expense cost] [comma separated expense types] [description] - add a new expense\n";
         std::cout << "  read (month) (year) - read expenses. Month and year defaulted to today if not informed\n";
         std::cout << "  total (month) (year) (comma separated expense types) - total sum of expenses. Month and year defaulted to today if not informed. Expense types can be informed to filter\n";
         std::cout << "  types - show list of expense types\n";
@@ -117,13 +123,65 @@ class ExpensesAppConsole{
         std::cout << "Expense added succesfully!\n";
     }
 
+    void addOldExpense(std::string input) {
+        std::vector<std::string> si = HelperFunctions::Split(input, " ");
+        if(si.size() < 5){
+            std::cout << "Not enough input parameters. Usage 'addold [month] (year) [expense cost] [comma separated expense types] [description] '\n";
+            return;
+        }
+        try{
+            int month = std::stoi(si[1]);
+            int year = 0;
+            size_t amountIndex = 2;
+            size_t typesIndex = 3;
+            size_t descriptionIndex = 4;
+            std::set<ExpenseType> types;
+
+            // If the third token is not a valid type list, treat it as the year.
+            try {
+                types = Expense::typesFromString(si[3]);
+            } catch (const std::invalid_argument&) {
+                if (si.size() < 6) {
+                    throw;
+                }
+                year = std::stoi(si[2]);
+                amountIndex = 3;
+                typesIndex = 4;
+                descriptionIndex = 5;
+            }
+
+            float amount = std::stof(si[amountIndex]);
+            if (types.empty()) {
+                types = Expense::typesFromString(si[typesIndex]);
+            }
+            std::string description;
+            for(size_t i = descriptionIndex; i < si.size(); i++){
+                if(i > descriptionIndex) description += " ";
+                description += si[i];
+            }
+            manager_->writeOldExpense(amount, types, description, month, year);
+        } catch (std::invalid_argument ex){
+            std::cout << ex.what() << std::endl; //std::endl flushes the output buffer. We received an error so it might be a good time to do so!
+            return;
+        } catch (std::out_of_range ex2){
+            std::cout << ex2.what() << std::endl;
+            return;
+        }
+
+        std::cout << "Expense added succesfully!\n";
+    }
+
     void totalExpenses(std::string input) {
         std::vector<std::string> si = HelperFunctions::Split(input, " ");
         int month = 0;
         int year = 0;
         std::set<ExpenseType> types;
-        if(si.size() >= 2)//month informed
-            month = std::stoi(si[1]);
+        if(si.size() >= 2)
+            if(HelperFunctions::IsNumeric(si[1])){
+                month = std::stoi(si[1]); //month informed
+            } else {
+                types = Expense::typesFromString(si[1]); //types informed
+            }
         if(si.size() >= 3)//year informed
             year = std::stoi(si[2]);
         if(si.size() >= 4)//types informed
@@ -220,6 +278,9 @@ class ExpensesAppConsole{
             switch (command) {
             case Command::Add:
                 addExpense(input);
+                break;
+            case Command::AddOld:
+                addOldExpense(input);
                 break;
             case Command::Read:
                 readExpenses(input);

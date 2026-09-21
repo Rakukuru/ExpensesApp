@@ -15,6 +15,7 @@ public:
     explicit ExpensesManager();
     std::vector<Expense> readExpenses(int& month, int& year) const;
     void writeCurrentExpense(float amout, std::set<ExpenseType> types, std::string description) const;
+    void writeOldExpense(float amount, std::set<ExpenseType> types, std::string description, int& month, int& year) const;
 
     //static: makes it shared across all instances of ExpensesManager. Const: value cannot be modified 
     //Thus it has to be accessed like ExpensesManager::FILE_NAME_CLASS, instead of expensesManagerInstace.FILE_NAME_CLASS

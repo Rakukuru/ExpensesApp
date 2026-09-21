@@ -55,7 +55,7 @@ ExpensesManager::ExpensesManager()
 std::vector<Expense> ExpensesManager::readExpenses(int& month, int& year) const {
     if(month == 0)month = currentMonth_;
     if(year == 0)year = currentYear_;
-    return fileReader_->readFile(getFilePath(month, year));
+    return fileReader_->readFile(ExpensesManager::getFilePath(month, year));
 }
 
 /**
@@ -68,6 +68,28 @@ std::vector<Expense> ExpensesManager::readExpenses(int& month, int& year) const 
 void ExpensesManager::writeCurrentExpense(float amount, std::set<ExpenseType> types, std::string description) const {
     int centsAmount = static_cast<int>(amount*100); 
     Expense newExpense(centsAmount, description, types);
+    fileWriter_->writeExpense(newExpense, ExpensesManager::getFilePath(newExpense));
+}
+
+/**
+ * writeCurrentExpense(amount, types, description)
+ * will create/write a file on the path in the getFilePath function. It will create a line with: amount(in cents); description; comma-separated-types; current-timestamp
+ * amount: decimal number of the cost (ex: 1.23)
+ * types: a set list of ExpenseTypes
+ * description: description of the expense
+ */
+void ExpensesManager::writeOldExpense(float amount, std::set<ExpenseType> types, std::string description, int& month, int& year) const {
+    int centsAmount = static_cast<int>(amount*100); 
+    if(month == 0)month = currentMonth_;
+    if(year == 0)year = currentYear_;
+    struct tm tm{};
+    tm.tm_year = year - 1900; // 2020
+    tm.tm_mon = month - 1; // February
+    tm.tm_mday = 1; // 15th
+    tm.tm_hour = 0;
+    time_t timestamp = std::mktime(&tm); 
+
+    Expense newExpense(centsAmount, description, types, timestamp);
     fileWriter_->writeExpense(newExpense, ExpensesManager::getFilePath(newExpense));
 }
 

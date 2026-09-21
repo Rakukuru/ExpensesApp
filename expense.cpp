@@ -95,6 +95,8 @@ std::string Expense::toString(ExpenseType type) {
         return "Clothes";
     case ExpenseType::Food:
         return "Food";
+    case ExpenseType::Restaurants:
+        return "Restaurants";
     case ExpenseType::Travel:
         return "Travel";
     case ExpenseType::Other:
@@ -105,25 +107,30 @@ std::string Expense::toString(ExpenseType type) {
 }
 
 ExpenseType Expense::fromString(const std::string& text) {
-    if (HelperFunctions::CaseInsensitiveEquals(text, "Subscription")) {
+    if (HelperFunctions::CaseInsensitiveEquals(text, "Subscription") || HelperFunctions::CaseInsensitiveEquals(text, "s")) {
         return ExpenseType::Subscription;
     }
-    if (HelperFunctions::CaseInsensitiveEquals(text, "Entertainment")) {
+    if (HelperFunctions::CaseInsensitiveEquals(text, "Entertainment") || HelperFunctions::CaseInsensitiveEquals(text, "e")) {
         return ExpenseType::Entertainment;
     }
-    if (HelperFunctions::CaseInsensitiveEquals(text, "Gadgets")) {
+    if (HelperFunctions::CaseInsensitiveEquals(text, "Gadgets") || HelperFunctions::CaseInsensitiveEquals(text, "g")) {
         return ExpenseType::Gadgets;
     }
-    if (HelperFunctions::CaseInsensitiveEquals(text, "Clothes")) {
+    if (HelperFunctions::CaseInsensitiveEquals(text, "Clothes") || HelperFunctions::CaseInsensitiveEquals(text, "c")) {
         return ExpenseType::Clothes;
     }
-    if (HelperFunctions::CaseInsensitiveEquals(text,"Food")) {
+    if (HelperFunctions::CaseInsensitiveEquals(text,"Food") || HelperFunctions::CaseInsensitiveEquals(text, "f")) {
         return ExpenseType::Food;
     }
-    if (HelperFunctions::CaseInsensitiveEquals(text,"Travel")) {
+    if (HelperFunctions::CaseInsensitiveEquals(text,"Restaurants") || 
+    HelperFunctions::CaseInsensitiveEquals(text,"Restaurant") ||
+    HelperFunctions::CaseInsensitiveEquals(text, "r")) {
+        return ExpenseType::Restaurants;
+    }
+    if (HelperFunctions::CaseInsensitiveEquals(text,"Travel") || HelperFunctions::CaseInsensitiveEquals(text, "t")) {
         return ExpenseType::Travel;
     }
-    if (HelperFunctions::CaseInsensitiveEquals(text,"Other")) {
+    if (HelperFunctions::CaseInsensitiveEquals(text,"Other") || HelperFunctions::CaseInsensitiveEquals(text, "o")) {
         return ExpenseType::Other;
     }
     

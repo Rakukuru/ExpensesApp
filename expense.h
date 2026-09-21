@@ -16,6 +16,7 @@ enum class ExpenseType {
     Gadgets,
     Clothes,
     Food,
+    Restaurants,
     Travel,
     Other
 };

@@ -31,6 +31,16 @@ namespace HelperFunctions{
         return std::equal(a.begin(), a.end(), b.begin(), b.end(), ichar_equals);
     }
 
+    // Checking if the string contains only digits
+    inline bool IsNumeric(const std::string& str) {
+        for (char ch : str) {
+            if (!isdigit(ch)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     inline std::string HumanReadableTimestamp(const std::time_t& rawtime, std::string format = "%d/%m/%Y - %H:%M"){
         struct tm * dt;
         char buffer [30];
