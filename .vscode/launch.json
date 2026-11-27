@@ -12,6 +12,13 @@
       "environment": [],
       "externalConsole": true,
       "preLaunchTask": "Build ExpensesApp"
+    },
+    {
+      "name": "Test ExpensesApp",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "ctest --test-dir build",
+      "cwd": "${workspaceFolder}"
     }
   ]
 }

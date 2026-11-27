@@ -1,0 +1,4 @@
+{
+    //"Don't try to guess my include paths. Get the compiler configuration from CMake Tools."
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+}
